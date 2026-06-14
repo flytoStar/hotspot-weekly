@@ -4,49 +4,53 @@ import path from "path"
 
 const DATA_DIR = path.join(process.cwd(), "crawler", "data")
 
-interface NewsItem {
-  title: string
-  heat: number
-  url: string
-}
-
-interface CrawlResult {
-  platform: string
-  crawled_at: string
-  count: number
-  items: NewsItem[]
-}
-
-function loadLatest(platform: string): NewsItem[] {
+export async function GET() {
+  // 1. Load weekly aggregated data
+  let weekly = null
   try {
     const files = fs
       .readdirSync(DATA_DIR)
-      .filter((f) => f.startsWith(`${platform}_`) && f.endsWith(".json"))
+      .filter((f) => f.startsWith("weekly_") && f.endsWith(".json"))
       .sort()
       .reverse()
 
-    if (files.length === 0) return []
-
-    const data: CrawlResult = JSON.parse(
-      fs.readFileSync(path.join(DATA_DIR, files[0]), "utf-8")
-    )
-    return data.items || []
+    if (files.length > 0) {
+      weekly = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, files[0]), "utf-8")
+      )
+    }
   } catch {
-    return []
+    // ignore
   }
-}
 
-export async function GET() {
+  // 2. Load latest raw data per platform (fallback)
   const platforms = ["weibo", "zhihu", "douyin", "cls"]
-  const result: Record<string, NewsItem[]> = {}
+  const raw: Record<string, unknown[]> = {}
 
   for (const pid of platforms) {
-    result[pid] = loadLatest(pid)
+    try {
+      const files = fs
+        .readdirSync(DATA_DIR)
+        .filter((f) => f.startsWith(`${pid}_`) && f.endsWith(".json"))
+        .sort()
+        .reverse()
+
+      if (files.length > 0) {
+        const data = JSON.parse(
+          fs.readFileSync(path.join(DATA_DIR, files[0]), "utf-8")
+        )
+        raw[pid] = data.items || []
+      } else {
+        raw[pid] = []
+      }
+    } catch {
+      raw[pid] = []
+    }
   }
 
   return NextResponse.json({
     ok: true,
-    crawled_at: new Date().toISOString(),
-    data: result,
+    weekly,   // weekly aggregated top 10
+    raw,      // latest snapshot per platform
   })
 }
