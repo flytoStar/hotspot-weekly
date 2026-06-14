@@ -1,0 +1,77 @@
+{
+  "year": 2026,
+  "week": 23,
+  "updated_at": "2026-06-14T04:07:06Z",
+  "events": [
+    {
+      "rank": 1,
+      "title": "1至5月份国家铁路发送货物16.7亿吨 同比增长1.8%",
+      "heat": 521,
+      "mentions": 7,
+      "platforms": "{'cls': 2, 'douyin': 3, 'weibo': 2}"
+    },
+    {
+      "rank": 2,
+      "title": "纽约尼克斯队半世纪后再夺NBA总冠军",
+      "heat": 448,
+      "mentions": 5,
+      "platforms": "{'cls': 1, 'weibo': 4}"
+    },
+    {
+      "rank": 3,
+      "title": "2026 年世界杯小组赛 D 组，巴西 1 比 1 摩洛哥，无缘开门红，如何评价本场比赛？",
+      "heat": 448,
+      "mentions": 5,
+      "platforms": "{'douyin': 3, 'zhihu': 2}"
+    },
+    {
+      "rank": 4,
+      "title": "财联社6月14日电，据约旦官方媒体报道，当地时间今天（6月14日）凌晨，约旦拉响防空警报 。",
+      "heat": 353,
+      "mentions": 4,
+      "platforms": "{'cls': 2, 'douyin': 2}"
+    },
+    {
+      "rank": 5,
+      "title": "25-26 赛季 NBA 总决赛 G5 马刺 VS 尼克斯，如何评价本场比赛？",
+      "heat": 296,
+      "mentions": 4,
+      "platforms": "{'weibo': 2, 'zhihu': 2}"
+    },
+    {
+      "rank": 6,
+      "title": "央视播世界杯不播NBA总决赛",
+      "heat": 290,
+      "mentions": 4,
+      "platforms": "{'weibo': 4}"
+    },
+    {
+      "rank": 7,
+      "title": "美军一战斗机在华盛顿州坠毁",
+      "heat": 193,
+      "mentions": 2,
+      "platforms": "{'cls': 2}"
+    },
+    {
+      "rank": 8,
+      "title": "中国造船有底气",
+      "heat": 190,
+      "mentions": 2,
+      "platforms": "{'douyin': 2}"
+    },
+    {
+      "rank": 9,
+      "title": "我国加速打造新一代新型电网",
+      "heat": 190,
+      "mentions": 2,
+      "platforms": "{'weibo': 2}"
+    },
+    {
+      "rank": 10,
+      "title": "中老铁路今年以来运输货物突破1000万吨",
+      "heat": 187,
+      "mentions": 2,
+      "platforms": "{'cls': 2}"
+    }
+  ]
+}
