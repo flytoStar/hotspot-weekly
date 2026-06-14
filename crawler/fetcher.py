@@ -52,9 +52,23 @@ def fetch_platform(pid: str) -> list[dict] | None:
             title = (item.get("title") or "").strip()
             if not title:
                 continue
+
+            # Extract heat from platform-specific fields
+            heat = 0
+            extra = item.get("extra") or {}
+            if pid == "zhihu":
+                info = (extra.get("info") or "").replace(" 万热度", "0000").replace(" 亿热度", "00000000").replace(" 万", "0000")
+                try:
+                    heat = int(info) if info else 0
+                except ValueError:
+                    heat = 0
+            elif pid in ("weibo", "douyin"):
+                # No heat in raw data; use rank-based score later
+                heat = 0
+
             items.append({
                 "title": title,
-                "heat": item.get("hot", 0) or item.get("heat", 0) or 0,
+                "heat": heat,
                 "url": item.get("url", "") or "",
             })
 
